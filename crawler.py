@@ -11,14 +11,15 @@ SEEN_FILE = "seen_urls.json"
 MAX_URLS = 20
 
 def send_telegram(text):
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
-    }
-    requests.post(url, json=payload)
+  url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+  payload = {
+      "chat_id": CHAT_ID,
+      "text": text,
+      "parse_mode": "HTML",
+      "disable_web_page_preview": True,
+  }
+  r = requests.post(url, json=payload)
+  print("Telegram status:", r.status_code, r.text)
 
 def load_seen():
     if os.path.exists(SEEN_FILE):
@@ -78,7 +79,7 @@ def main():
             msg = f"⚠️ <b>[GitHub] Ошибка на странице:</b>\n{url}\n• " + "\n• ".join(errors)
             send_telegram(msg)
         seen.add(url)
-
+    print(f"URL из RSS: {len(urls)}, новых: {len(new_urls)}")
     save_seen(seen)
     if new_urls:
         send_telegram(f"✅ <b>[GitHub] Проверка завершена</b>\nПроверено новых страниц: {len(new_urls)}")
