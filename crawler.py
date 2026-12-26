@@ -80,6 +80,8 @@ def main():
         seen.add(url)
 
     save_seen(seen)
+    if new_urls:
+        send_telegram(f"✅ <b>[GitHub] Проверка завершена</b>\nПроверено новых страниц: {len(new_urls)}")
 
 if __name__ == "__main__":
     main()
